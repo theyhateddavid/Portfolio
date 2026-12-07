@@ -137,17 +137,17 @@ function Home() {
               style={menuWidthPx !== null ? { width: `${menuWidthPx}px` } : undefined}
               className="relative w-fit select-none"
             >
-              <div className="flex items-baseline justify-between">
-                <h1
-                  ref={titleRef}
-                  className="!normal-case font-sans text-5xl sm:text-7xl md:text-9xl font-black leading-none tracking-[-0.1em] md:tracking-[-0.11em] text-white w-fit"
-                >
-                  dddd00000
-                </h1>
-              </div>
-
-              {/* Nascosto solo su mobile: su mobile la navigazione è già nel menu in alto a destra */}
+              {/* Titolo grande, riga e lista nascosti solo su mobile */}
               <div className="hidden sm:block">
+                <div className="flex items-baseline justify-between">
+                  <h1
+                    ref={titleRef}
+                    className="!normal-case font-sans text-5xl sm:text-7xl md:text-9xl font-black leading-none tracking-[-0.1em] md:tracking-[-0.11em] text-white w-fit"
+                  >
+                    dddd00000
+                  </h1>
+                </div>
+
                 <div className="mt-4 md:mt-6 flex items-center">
                   <div
                     aria-hidden="true"
