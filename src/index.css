@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0c0d0e;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.24);
+  --text: #eef0ed;
+  --text-dim: #aeb5ad;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+
+  /* Gradient Background
+
+  background: #08090a;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(28, 30, 33, 0.55), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 75% 75%, rgba(20, 22, 25, 0.5), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(18, 19, 22, 0.3), transparent 70%);
+  background-attachment: fixed;
+  background-size: 130% 130%;
+  background-position: 50% 50%;
+  animation: bgDrift 40s ease-in-out infinite alternate;
+
+------------------------------------------------------- */
+
+  background: #000000;
+
+  color: var(--text);
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.page-transition {
+  animation: pageEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bgDrift {
+  0% { background-position: 45% 48%; }
+  100% { background-position: 55% 52%; }
+}
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0d0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2d32;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3b41;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ---- Utility classes ---- */
+.hover-border-reactive {
+  transition: border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-border-reactive:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.015);
+}
+
+/* ---- Range slider — refined ---- */
+input[type="range"].audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  background: #e2e3e6;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+input[type="range"].audio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+input[type="range"].audio-slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  background: #e2e3e6;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ---- Marquee ---- */
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ---- Fade in on scroll — smooth ---- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Editorial heading kerning ---- */
+.heading-editorial {
+  font-family: 'Archivo', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
