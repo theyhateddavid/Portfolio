@@ -4,6 +4,8 @@ import { ContactPage } from '@/components/ContactPage';
 import { AboutPage, ArchivePage, DemoPage, GalleryPage, PortfolioPage } from '@/components/StandalonePages';
 
 const LINKTREE_URL = 'https://linktr.ee/dddd00000';
+const NEVER1_LOOP_VIDEO_URL =
+  'https://github.com/theyhateddavid/Portfolio/releases/download/v1.0.0-video/Never1-loop.mp4';
 
 function navigate(href: string): void {
   if (href.startsWith('http') || href.startsWith('mailto:')) {
@@ -42,13 +44,13 @@ function HomeBackgroundVideo() {
   }, []);
 
   if (isMobile) {
-    // Orientamento verticale solo su mobile: ruota il video di 90deg per riempire lo schermo
+    // Orientamento verticale solo su mobile: ruota il video di -90deg per riempire lo schermo
     return (
       <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-black overflow-hidden">
         <div className="relative h-[100vw] w-[100vh] -rotate-90 flex items-center justify-center shrink-0">
           <video
             className="w-full h-full object-cover opacity-90"
-            src="/videos/Never1-loop.mp4"
+            src={NEVER1_LOOP_VIDEO_URL}
             autoPlay
             loop
             muted
@@ -64,7 +66,7 @@ function HomeBackgroundVideo() {
     <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-black overflow-hidden">
       <video
         className="w-full h-auto min-h-full object-contain opacity-90"
-        src="/videos/Never1-loop.mp4"
+        src={NEVER1_LOOP_VIDEO_URL}
         autoPlay
         loop
         muted
