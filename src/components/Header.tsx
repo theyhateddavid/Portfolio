@@ -25,15 +25,15 @@ function MarqueeSegment({ isGallery }: { isGallery: boolean }) {
       {Array.from({ length: 12 }).map((_, index) => (
         <span
           key={index}
-          className={`text-[12px] font-semibold leading-none select-none inline-flex items-center ${textColor}`}
+          className={`text-[11px] md:text-[12px] font-semibold leading-none select-none inline-flex items-center ${textColor}`}
         >
           <span
-            className={`lowercase font-semibold tracking-[-0.03em] inline-block origin-left scale-x-[1.18] ${textColor}`}
+            className={`lowercase font-semibold tracking-[-0.03em] inline-block origin-left scale-x-[1.15] md:scale-x-[1.18] ${textColor}`}
           >
             dddd00000
           </span>
           <span
-            className={`text-sm leading-none ml-12 mr-10 shrink-0 inline-block ${textColor}`}
+            className={`text-xs md:text-sm leading-none ml-10 md:ml-12 mr-8 md:mr-10 shrink-0 inline-block ${textColor}`}
           >
             •
           </span>
@@ -90,7 +90,7 @@ export default function Header() {
 
       {/* Barra breaking news: nera con testo bianco su /gallery, bianca con testo nero sulle altre pagine */}
       <div
-        className={`fixed top-[1.5px] left-0 right-0 z-[60] h-7 flex items-center overflow-hidden transition-colors duration-300 ${
+        className={`fixed top-[1.5px] left-0 right-0 z-[60] h-6 md:h-7 flex items-center overflow-hidden transition-colors duration-300 ${
           isGallery ? 'bg-black text-white' : 'bg-white text-neutral-950'
         }`}
         style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
@@ -103,18 +103,18 @@ export default function Header() {
 
       {/* Barretta grigia inferiore sottile identica sotto la barra breaking news */}
       <div
-        className="fixed top-[29.5px] left-0 right-0 z-[70] h-[1.5px] bg-[#2F3136] pointer-events-none select-none"
+        className="fixed top-[25.5px] md:top-[29.5px] left-0 right-0 z-[70] h-[1.5px] bg-[#2F3136] pointer-events-none select-none"
         aria-hidden="true"
       />
 
       {/* Menu principale allineato al filo destro con lo stesso margine della griglia gallery */}
       <header
-        className={`fixed top-[44px] left-0 right-0 z-40 backdrop-blur-[4px] transition-colors duration-300 ${
-          isGallery ? 'bg-white/90' : 'bg-[#010B13]/40'
+        className={`fixed top-[36px] md:top-[44px] left-0 right-0 z-40 transition-colors duration-300 ${
+          isGallery ? 'bg-white' : 'bg-black'
         }`}
         style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
       >
-        <div className="w-full px-6 sm:px-9 md:px-12 h-16 flex items-center justify-end">
+        <div className="w-full px-5 sm:px-9 md:px-12 h-12 md:h-16 flex items-center justify-end">
           <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navItems.map((item) => {
               const isActive = activePath === item.href;
@@ -143,10 +143,11 @@ export default function Header() {
           </nav>
 
           <button
-            className={`md:hidden text-xs px-3.5 py-2 tracking-wider ${
+            type="button"
+            className={`md:hidden text-xs font-semibold tracking-[-0.02em] leading-none transition-colors duration-300 cursor-pointer ${
               isGallery
-                ? 'text-neutral-950 border border-neutral-300 bg-white'
-                : 'text-white border border-[#353839] bg-[#1B1B1B]'
+                ? 'text-neutral-950 hover:text-neutral-600'
+                : 'text-white hover:text-neutral-300'
             }`}
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
@@ -155,40 +156,44 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Menu Mobile */}
+        {/* Menu Mobile ad albero minimal e compatto */}
         {mobileOpen && (
           <nav
-            className={`md:hidden backdrop-blur-md border-b ${
-              isGallery
-                ? 'bg-white/95 border-neutral-200'
-                : 'bg-[#1B1B1B]/95 border-[#353839]'
-            }`}
+            aria-label="Mobile menu"
+            className={`md:hidden ${isGallery ? 'bg-white' : 'bg-black'}`}
           >
-            <div className="px-6 sm:px-9 py-6 flex flex-col gap-5">
-              {navItems.map((item) => {
-                const isActive = activePath === item.href;
-                return (
-                  <button
-                    key={item.label}
-                    onClick={() => handleNavigation(item.href)}
-                    style={{
-                      textDecorationThickness: '0.4px',
-                      textUnderlineOffset: '3px',
-                    }}
-                    className={`text-left text-lg font-semibold tracking-[-0.03em] transition-colors duration-300 ${
-                      isGallery
-                        ? isActive
-                          ? 'text-neutral-950 underline decoration-neutral-950/75'
-                          : 'text-neutral-500 hover:text-neutral-950 no-underline'
-                        : isActive
-                          ? 'text-white underline decoration-white/75'
-                          : 'text-neutral-400 hover:text-white no-underline hover:no-underline'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+            <div className="px-5 sm:px-9 pb-4 pt-1 flex flex-col items-end">
+              <div
+                className={`border-l pl-3 flex flex-col items-end gap-2 ${
+                  isGallery ? 'border-neutral-300' : 'border-neutral-700'
+                }`}
+              >
+                {navItems.map((item) => {
+                  const isActive = activePath === item.href;
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => handleNavigation(item.href)}
+                      style={{
+                        textDecorationThickness: '0.4px',
+                        textUnderlineOffset: '2.5px',
+                      }}
+                      className={`text-xs font-semibold tracking-[-0.02em] leading-tight transition-colors duration-300 cursor-pointer ${
+                        isGallery
+                          ? isActive
+                            ? 'text-neutral-950 underline decoration-neutral-950/75'
+                            : 'text-neutral-500 hover:text-neutral-950 no-underline'
+                          : isActive
+                            ? 'text-white underline decoration-white/75'
+                            : 'text-neutral-400 hover:text-white no-underline'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </nav>
         )}

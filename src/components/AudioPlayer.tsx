@@ -11,9 +11,11 @@ export interface EpRelease {
   id: string;
   title: string;
   bandcampEmbedSrc: string;
+  mobileBandcampEmbedSrc?: string;
   bandcampHref: string;
   bandcampLinkText: string;
   embedHeight: number;
+  mobileEmbedHeight?: number;
   galleryImages?: { src: string; alt: string }[];
   label?: string;
   genre?: string;
@@ -39,6 +41,7 @@ interface AudioPlayerProps {
 }
 
 const COMPACT_HEIGHT = 376;
+const MOBILE_SINGLE_HEIGHT = 166;
 
 const SOUNDCLOUD_DEMOS_ID = 'soundcloud-latest-demos';
 const SOUNDCLOUD_DEMOS_URL =
@@ -51,9 +54,12 @@ const featuredEp: EpRelease = {
   title: 'Marna—EP',
   bandcampEmbedSrc:
     'https://bandcamp.com/EmbeddedPlayer/album=3271132267/size=large/bgcol=333333/linkcol=ffffff/artwork=small/transparent=true/',
+  mobileBandcampEmbedSrc:
+    'https://bandcamp.com/EmbeddedPlayer/album=3271132267/size=large/bgcol=333333/linkcol=ffffff/artwork=large/transparent=true/',
   bandcampHref: 'https://dddd00000.bandcamp.com/album/marna',
   bandcampLinkText: 'Marna by dddd00000',
   embedHeight: 208,
+  mobileEmbedHeight: 495,
   label: '@Obriyrecords — 2026',
   genre: 'Leftfield  /  Deep Techno  /  Dark Dub',
   platforms: {
@@ -205,6 +211,9 @@ const releases: ReleaseItem[] = [
 
 export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _showBackToHome = true }: AudioPlayerProps) {
   const [selectedId, setSelectedId] = useState<string>(featuredEp.id);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [epBoxWidthPx, setEpBoxWidthPx] = useState<number | null>(null);
   const [epPlayerLeftPx, setEpPlayerLeftPx] = useState<number>(0);
   const [epPlayerWidthPx, setEpPlayerWidthPx] = useState<number>(700);
@@ -231,6 +240,18 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
   const geosminCardRef = useRef<HTMLElement | null>(null);
 
   const syncEpLayout = useCallback(() => {
+    const desktop = window.innerWidth >= 768;
+    setIsDesktop(desktop);
+
+    if (!desktop) {
+      setEpBoxWidthPx(null);
+      setEpPlayerLeftPx(0);
+      setEpTextShiftRightPx(0);
+      setSinglesLabelLeftPx(0);
+      setSinglesBoxWidthPx(null);
+      return;
+    }
+
     const sectionEl = sectionRef.current;
     const epBoxEl = epBoxRef.current;
     const epTextEl = epTextBlockRef.current;
@@ -453,38 +474,52 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
     rows.push(releases.slice(i, i + 6));
   }
 
+  const activeFeaturedEpSrc =
+    !isDesktop && featuredEp.mobileBandcampEmbedSrc
+      ? featuredEp.mobileBandcampEmbedSrc
+      : featuredEp.bandcampEmbedSrc;
+
+  const activeFeaturedEpHeight =
+    !isDesktop && featuredEp.mobileEmbedHeight
+      ? featuredEp.mobileEmbedHeight
+      : featuredEp.embedHeight;
+
   return (
-    <div ref={outerContainerRef} className="w-full max-w-[1620px] mx-auto px-2 sm:px-4">
+    <div ref={outerContainerRef} className="w-full max-w-[1620px] mx-auto px-0 md:px-4">
       {/* 1. Player esteso verso il blocco titolo riducendo il gap grigio scuro */}
       <section
         ref={sectionRef}
         aria-label="Featured EP"
         onMouseDown={() => setSelectedId(featuredEp.id)}
-        className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-2 overflow-x-clip"
+        className="w-full md:w-screen md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] my-1.5 md:my-2 overflow-x-clip"
       >
         <div
           ref={epBoxRef}
-          style={epBoxWidthPx !== null ? { width: `${epBoxWidthPx}px` } : undefined}
-          className="bg-[#1A1A1A] text-white py-3 md:py-4 pr-6 sm:pr-8 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 xl:gap-8 overflow-visible"
+          style={isDesktop && epBoxWidthPx !== null ? { width: `${epBoxWidthPx}px` } : undefined}
+          className="w-full bg-[#1A1A1A] text-white px-4 py-4 md:px-0 md:py-4 md:pr-8 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 xl:gap-8 overflow-x-clip"
         >
           <div
             ref={marnaPlayerWrapRef}
-            style={{
-              paddingLeft: `${epPlayerLeftPx}px`,
-              width: `${epPlayerLeftPx + epPlayerWidthPx}px`,
-            }}
-            className="max-w-full shrink-0 min-w-0"
+            style={
+              isDesktop
+                ? {
+                    paddingLeft: `${epPlayerLeftPx}px`,
+                    width: `${epPlayerLeftPx + epPlayerWidthPx}px`,
+                  }
+                : undefined
+            }
+            className="w-full max-w-full min-w-0 flex-1 md:flex-none md:shrink-0"
           >
             <iframe
               style={{
                 border: 0,
-                width: `${epPlayerWidthPx}px`,
-                height: `${featuredEp.embedHeight}px`,
+                width: isDesktop ? `${epPlayerWidthPx}px` : '100%',
+                height: `${activeFeaturedEpHeight}px`,
               }}
-              src={featuredEp.bandcampEmbedSrc}
+              src={activeFeaturedEpSrc}
               data-release-id={featuredEp.id}
               title={`Bandcamp player — ${featuredEp.title}`}
-              className="max-w-full bg-transparent block"
+              className="w-full max-w-full bg-transparent block"
               seamless
             >
               <a href={featuredEp.bandcampHref}>{featuredEp.bandcampLinkText}</a>
@@ -493,28 +528,32 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
 
           <div
             ref={epTextBlockRef}
-            style={{
-              height: `${featuredEp.embedHeight}px`,
-              transform: `translateX(${epTextShiftRightPx}px)`,
-            }}
-            className="w-fit text-right xl:ml-auto xl:pl-6 shrink-0 flex flex-col justify-between items-end"
+            style={
+              isDesktop
+                ? {
+                    height: `${featuredEp.embedHeight}px`,
+                    transform: `translateX(${epTextShiftRightPx}px)`,
+                  }
+                : undefined
+            }
+            className="w-full md:w-fit text-left md:text-right xl:ml-auto xl:pl-6 shrink-0 flex flex-col md:justify-between md:items-end"
           >
             <h2
               style={{
                 letterSpacing: '-0.05em',
               }}
-              className="font-sans text-4xl sm:text-5xl font-black text-white leading-none whitespace-nowrap"
+              className="font-sans text-xl sm:text-4xl md:text-5xl font-black text-white leading-none"
             >
               <span className="normal-case font-black">Marna—</span>
               <span className="uppercase font-black">EP</span>
             </h2>
 
-            <div className="mt-4 xl:mt-auto space-y-0.5 font-sans text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
-              {featuredEp.genre && <p className="whitespace-nowrap">{featuredEp.genre}</p>}
+            <div className="mt-2 md:mt-4 xl:mt-auto space-y-0.5 font-sans text-[11px] sm:text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
+              {featuredEp.genre && <p>{featuredEp.genre}</p>}
               {featuredEp.label && (
-                <p className="italic text-white whitespace-nowrap">{featuredEp.label}</p>
+                <p className="italic text-white">{featuredEp.label}</p>
               )}
-              {featuredEp.details && <p className="whitespace-nowrap">{featuredEp.details}</p>}
+              {featuredEp.details && <p>{featuredEp.details}</p>}
             </div>
           </div>
         </div>
@@ -525,20 +564,24 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
         ref={vaSectionRef}
         aria-label="Featured Various Artists Release"
         onMouseDown={() => setSelectedId(featuredRightEp.id)}
-        className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mt-2 mb-2 overflow-x-clip"
+        className="w-full md:w-screen md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] mt-1.5 md:mt-2 mb-1.5 md:mb-2 overflow-x-clip"
       >
         <div
-          style={{
-            paddingLeft: `${vaLeftInsetPx}px`,
-            paddingRight: `${vaRightInsetPx}px`,
-          }}
-          className="w-full bg-[#1A1A1A] text-white pt-16 pb-7 md:pt-24 md:pb-8 flex flex-col gap-5"
+          style={
+            isDesktop
+              ? {
+                  paddingLeft: `${vaLeftInsetPx}px`,
+                  paddingRight: `${vaRightInsetPx}px`,
+                }
+              : undefined
+          }
+          className="w-full bg-[#1A1A1A] text-white px-4 py-5 md:px-0 md:pt-24 md:pb-8 flex flex-col gap-3.5 md:gap-5 overflow-x-clip"
         >
           <h2
             style={{
               letterSpacing: '-0.05em',
             }}
-            className="font-sans text-4xl sm:text-5xl font-black text-white leading-none"
+            className="font-sans text-xl sm:text-4xl md:text-5xl font-black text-white leading-tight md:leading-none"
           >
             <span
               style={{ wordSpacing: '0.14em' }}
@@ -552,7 +595,7 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
 
           <div
             ref={vaRowRef}
-            className="w-full flex flex-col xl:flex-row xl:items-start gap-4 sm:gap-5"
+            className="w-full flex flex-col xl:flex-row xl:items-start gap-3 sm:gap-5"
           >
             {featuredRightEp.galleryImages &&
               featuredRightEp.galleryImages.map((img, idx) => (
@@ -564,21 +607,21 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
                   src={img.src}
                   alt={img.alt}
                   onLoad={syncEpLayout}
-                  style={{ height: `${vaRowHeightPx}px` }}
-                  className="w-auto max-w-full shrink-0 block"
+                  style={isDesktop ? { height: `${vaRowHeightPx}px` } : undefined}
+                  className="w-full max-h-[210px] object-cover md:max-h-none md:object-contain md:w-auto max-w-full shrink-0 block"
                 />
               ))}
 
             <div
               ref={vaPlayerRef}
-              style={{ width: `${vaPlayerWidthPx}px` }}
-              className="max-w-full shrink-0 min-w-0"
+              style={isDesktop ? { width: `${vaPlayerWidthPx}px` } : undefined}
+              className="w-full max-w-full shrink-0 min-w-0"
             >
               <iframe
                 style={{
                   border: 0,
                   width: '100%',
-                  height: `${vaRowHeightPx}px`,
+                  height: isDesktop ? `${vaRowHeightPx}px` : '400px',
                 }}
                 src={featuredRightEp.bandcampEmbedSrc}
                 data-release-id={featuredRightEp.id}
@@ -593,7 +636,7 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
             </div>
           </div>
 
-          <div className="space-y-0.5 font-sans text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
+          <div className="space-y-0.5 font-sans text-[11px] sm:text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
             {featuredRightEp.genre && <p>{featuredRightEp.genre}</p>}
             {featuredRightEp.label && (
               <p className="italic text-white">{featuredRightEp.label}</p>
@@ -607,21 +650,25 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
       <section
         aria-label="Private Demos on SoundCloud"
         onMouseDown={() => setSelectedId(SOUNDCLOUD_DEMOS_ID)}
-        className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-2 overflow-x-clip"
+        className="w-full md:w-screen md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] my-1.5 md:my-2 overflow-x-clip"
       >
         <div
-          style={{
-            paddingLeft: `${vaLeftInsetPx}px`,
-            paddingRight: `${vaRightInsetPx}px`,
-          }}
-          className="w-full bg-[#1A1A1A] text-white pt-16 pb-7 md:pt-24 md:pb-8 flex flex-col gap-5"
+          style={
+            isDesktop
+              ? {
+                  paddingLeft: `${vaLeftInsetPx}px`,
+                  paddingRight: `${vaRightInsetPx}px`,
+                }
+              : undefined
+          }
+          className="w-full bg-[#1A1A1A] text-white px-4 py-5 md:px-0 md:pt-24 md:pb-8 flex flex-col gap-3.5 md:gap-5 overflow-x-clip"
         >
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
             <h2
               style={{
                 letterSpacing: '-0.05em',
               }}
-              className="font-sans text-3xl sm:text-4xl font-black text-white leading-none normal-case"
+              className="font-sans text-xl sm:text-4xl font-black text-white leading-none normal-case"
             >
               LATEST DEMOs
             </h2>
@@ -636,11 +683,11 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
               src={SOUNDCLOUD_DEMOS_EMBED_SRC}
               data-release-id={SOUNDCLOUD_DEMOS_ID}
               title="SoundCloud player — LATEST DEMOs"
-              className="w-full h-[450px] sm:h-[464px] md:h-[476px] border-0 bg-transparent block invert-[0.91] hue-rotate-180 contrast-[1.06] brightness-[0.95]"
+              className="w-full h-[350px] sm:h-[464px] md:h-[476px] border-0 bg-transparent block invert-[0.91] hue-rotate-180 contrast-[1.06] brightness-[0.95]"
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4 font-sans text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
+          <div className="flex items-center justify-between gap-4 font-sans text-[11px] sm:text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
             <p>Deep Dub / Techno / Bass / Leftfield</p>
             <a
               href={SOUNDCLOUD_DEMOS_URL}
@@ -658,51 +705,57 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
       <section
         ref={singlesSectionRef}
         aria-label="Singles"
-        className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mt-2 mb-2 overflow-x-clip"
+        className="w-full md:w-screen md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] mt-1.5 md:mt-2 mb-1.5 md:mb-2 overflow-x-clip"
       >
         <div className="relative">
           <div
             aria-hidden="true"
             style={
-              singlesBoxWidthPx !== null
+              isDesktop && singlesBoxWidthPx !== null
                 ? { width: `${singlesBoxWidthPx}px` }
                 : undefined
             }
-            className="bg-[#1A1A1A] pointer-events-none absolute top-0 bottom-0 right-0 z-0"
+            className="bg-[#1A1A1A] pointer-events-none absolute top-0 bottom-0 left-0 right-0 md:left-auto z-0"
           />
 
-          <div className="relative z-10 pt-16 pb-3 md:pt-24 md:pb-4">
+          <div className="relative z-10 px-4 md:px-0 pt-5 pb-3 md:pt-24 md:pb-4">
             <div
-              style={{ paddingLeft: `${singlesLabelLeftPx}px` }}
-              className="mb-5"
+              style={isDesktop ? { paddingLeft: `${singlesLabelLeftPx}px` } : undefined}
+              className="mb-3.5 md:mb-5"
             >
               <div
-                style={{ width: `calc(100vw - ${singlesLabelLeftPx}px)` }}
-                className="bg-black text-white pl-3.5 pr-0 py-0.5 flex items-center"
+                style={
+                  isDesktop
+                    ? { width: `calc(100vw - ${singlesLabelLeftPx}px)` }
+                    : undefined
+                }
+                className="w-full bg-black text-white pl-3 pr-0 py-0.5 flex items-center"
               >
                 <h2
                   style={{
                     letterSpacing: '-0.05em',
                   }}
-                  className="font-sans text-4xl sm:text-5xl font-black text-white leading-none normal-case shrink-0 pr-4 sm:pr-6"
+                  className="font-sans text-xl sm:text-5xl font-black text-white leading-none normal-case shrink-0 pr-4 sm:pr-6"
                 >
                   Singles
                 </h2>
                 <span
                   aria-hidden="true"
-                  className="h-[5px] sm:h-[6px] bg-white flex-1 translate-y-[1px]"
+                  className="h-[4px] sm:h-[6px] bg-white flex-1 translate-y-[1px]"
                 />
               </div>
             </div>
 
-            <div className="w-full max-w-[1620px] mx-auto px-2 sm:px-4">
+            <div className="w-full max-w-[1620px] mx-auto md:px-4">
               {rows.map((row, rowIndex) => (
                 <div
                   key={`row-${rowIndex + 1}`}
-                  className="py-2 md:py-2.5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 lg:gap-6 items-start"
+                  className="py-3 md:py-2.5 grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-5 lg:gap-6 items-start"
                 >
                   {row.map((release, colIndex) => {
-                    const heightPx = release.embedHeight ?? COMPACT_HEIGHT;
+                    const heightPx = isDesktop
+                      ? release.embedHeight ?? COMPACT_HEIGHT
+                      : MOBILE_SINGLE_HEIGHT;
                     const maxWidthPx = release.embedMaxWidth;
                     const isNebulae = rowIndex === 0 && colIndex === 0;
                     const isAsemic = rowIndex === 0 && release.id === 'asemic-dust';
@@ -720,7 +773,7 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
                         className="min-w-0"
                       >
                         {release.bandcampEmbedSrc && (
-                          <div className="pt-0 w-full">
+                          <div className="pt-0 w-full overflow-hidden">
                             <iframe
                               src={release.bandcampEmbedSrc}
                               data-release-id={release.id}
@@ -736,7 +789,7 @@ export default function AudioPlayer({ onNavigate: _onNavigate, showBackToHome: _
                         )}
 
                         {release.tag && (
-                          <p className="mt-0 font-sans text-xs md:text-sm text-white/90 leading-[1.5] font-normal">
+                          <p className="mt-1.5 md:mt-0 font-sans text-[10px] sm:text-xs md:text-sm text-white/90 leading-[1.35] md:leading-[1.5] font-normal">
                             {release.tag}
                           </p>
                         )}

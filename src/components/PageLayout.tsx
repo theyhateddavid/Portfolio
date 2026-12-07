@@ -70,21 +70,21 @@ export default function PageLayout({
 
   return (
     <div
-      className={`relative min-h-screen w-full transition-colors duration-300 ${
+      className={`relative min-h-screen w-full overflow-x-clip transition-colors duration-300 ${
         isLight ? 'bg-white text-neutral-950' : ''
       }`}
     >
       <div className="relative z-10">
         <Header />
         <main
-          className={`w-full px-6 sm:px-9 md:px-12 pb-20 ${
-            hideHeaderBlock ? 'pt-28 md:pt-32' : 'pt-40'
+          className={`w-full px-5 sm:px-9 md:px-12 pb-14 md:pb-20 ${
+            hideHeaderBlock ? 'pt-24 md:pt-32' : 'pt-28 md:pt-40'
           }`}
         >
           {!hideHeaderBlock && (
-            <div className="mb-12 max-w-3xl">
+            <div className="mb-8 md:mb-12 max-w-3xl">
               <h1
-                className={`!normal-case font-sans text-5xl md:text-7xl font-black tracking-[-0.11em] ${
+                className={`!normal-case font-sans text-3xl sm:text-5xl md:text-7xl font-black tracking-[-0.08em] md:tracking-[-0.11em] ${
                   isLight ? 'text-neutral-950' : 'text-ink-50'
                 }`}
               >
@@ -92,7 +92,7 @@ export default function PageLayout({
               </h1>
               {intro && (
                 <p
-                  className={`mt-6 font-sans text-base md:text-lg leading-[1.7] whitespace-nowrap ${
+                  className={`mt-3 md:mt-6 font-sans text-xs sm:text-sm md:text-lg leading-[1.6] md:leading-[1.7] whitespace-normal md:whitespace-nowrap ${
                     isLight ? 'text-neutral-950' : 'text-ink-200'
                   }`}
                 >
@@ -117,8 +117,8 @@ export default function PageLayout({
                 : 'bg-[#141414] text-white'
           }`}
         >
-          <div className="w-full px-6 sm:px-9 md:px-12 py-8 md:py-10">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="w-full px-5 sm:px-9 md:px-12 py-7 md:py-10">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <ul
                 style={useLightFooter ? { color: '#262626' } : undefined}
                 className={`flex flex-col gap-0.5 font-sans text-xs font-normal ${
