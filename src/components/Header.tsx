@@ -144,59 +144,62 @@ export default function Header() {
 
           <button
             type="button"
-            className={`md:hidden text-xs font-semibold tracking-[-0.02em] leading-none transition-colors duration-300 cursor-pointer ${
+            className={`md:hidden text-[11px] font-semibold tracking-[-0.02em] leading-none transition-colors duration-300 cursor-pointer ${
               isGallery
                 ? 'text-neutral-950 hover:text-neutral-600'
                 : 'text-white hover:text-neutral-300'
             }`}
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? 'Close' : 'Menu'}
           </button>
         </div>
 
-        {/* Menu Mobile ad albero minimal e compatto */}
-        {mobileOpen && (
-          <nav
-            aria-label="Mobile menu"
-            className={`md:hidden ${isGallery ? 'bg-white' : 'bg-black'}`}
+        {/* Menu Mobile ad albero minimal senza riquadro e con animazione fluida */}
+        <nav
+          aria-label="Mobile menu"
+          aria-hidden={!mobileOpen}
+          className={`md:hidden relative z-50 bg-transparent px-5 sm:px-9 pb-3 flex justify-end transition-all duration-200 ease-out ${
+            mobileOpen
+              ? 'opacity-100 translate-y-0 pointer-events-auto'
+              : 'opacity-0 -translate-y-1.5 pointer-events-none'
+          }`}
+        >
+          <div
+            className={`border-r pr-3 flex flex-col items-end gap-2 ${
+              isGallery ? 'border-neutral-300' : 'border-neutral-700'
+            }`}
           >
-            <div className="px-5 sm:px-9 pb-4 pt-1 flex flex-col items-end">
-              <div
-                className={`border-l pl-3 flex flex-col items-end gap-2 ${
-                  isGallery ? 'border-neutral-300' : 'border-neutral-700'
-                }`}
-              >
-                {navItems.map((item) => {
-                  const isActive = activePath === item.href;
-                  return (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => handleNavigation(item.href)}
-                      style={{
-                        textDecorationThickness: '0.4px',
-                        textUnderlineOffset: '2.5px',
-                      }}
-                      className={`text-xs font-semibold tracking-[-0.02em] leading-tight transition-colors duration-300 cursor-pointer ${
-                        isGallery
-                          ? isActive
-                            ? 'text-neutral-950 underline decoration-neutral-950/75'
-                            : 'text-neutral-500 hover:text-neutral-950 no-underline'
-                          : isActive
-                            ? 'text-white underline decoration-white/75'
-                            : 'text-neutral-400 hover:text-white no-underline'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </nav>
-        )}
+            {navItems.map((item) => {
+              const isActive = activePath === item.href;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={() => handleNavigation(item.href)}
+                  style={{
+                    textDecorationThickness: '0.4px',
+                    textUnderlineOffset: '2.5px',
+                  }}
+                  className={`text-right text-xs font-semibold tracking-[-0.02em] leading-tight transition-colors duration-300 cursor-pointer ${
+                    isGallery
+                      ? isActive
+                        ? 'text-neutral-950 underline decoration-neutral-950/75'
+                        : 'text-neutral-500 hover:text-neutral-950 no-underline'
+                      : isActive
+                        ? 'text-white underline decoration-white/75'
+                        : 'text-neutral-400 hover:text-white no-underline'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       </header>
     </>
   );

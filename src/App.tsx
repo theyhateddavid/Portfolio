@@ -28,6 +28,53 @@ function formatMetaCaption(meta: string) {
   );
 }
 
+function HomeBackgroundVideo() {
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 639px)');
+    const updateMatch = () => setIsMobile(mediaQuery.matches);
+    updateMatch();
+    mediaQuery.addEventListener('change', updateMatch);
+    return () => mediaQuery.removeEventListener('change', updateMatch);
+  }, []);
+
+  if (isMobile) {
+    // Orientamento verticale solo su mobile: ruota il video di 90deg per riempire lo schermo
+    return (
+      <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-black overflow-hidden">
+        <div className="relative h-[100vw] w-[100vh] -rotate-90 flex items-center justify-center shrink-0">
+          <video
+            className="w-full h-full object-cover opacity-90"
+            src="/videos/Never1-loop.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-black overflow-hidden">
+      <video
+        className="w-full h-auto min-h-full object-contain opacity-90"
+        src="/videos/Never1-loop.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+      />
+    </div>
+  );
+}
+
 function Home() {
   const [menuWidthPx, setMenuWidthPx] = useState<number | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
@@ -71,18 +118,7 @@ function Home() {
 
   return (
     <div id="top" className="relative h-screen w-full overflow-hidden bg-black">
-      {/* Sfondo video TouchDesigner senza deformazioni, allineato a tutta larghezza */}
-      <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-black overflow-hidden">
-        <video
-          className="w-full h-auto min-h-full object-contain opacity-90"
-          src="/videos/Never1-loop.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-        />
-      </div>
+      <HomeBackgroundVideo />
 
       {/* Velo scuro uniforme per garantire leggibilità su particelle e filamenti */}
       <div
@@ -96,7 +132,7 @@ function Home() {
             <Header />
           </div>
 
-          <main className="w-full px-6 sm:px-9 md:px-12 pt-24 md:pt-32">
+          <main className="w-full px-6 sm:px-9 md:px-12 pt-28 sm:pt-24 md:pt-32">
             <div
               style={menuWidthPx !== null ? { width: `${menuWidthPx}px` } : undefined}
               className="relative w-fit select-none"
@@ -104,63 +140,66 @@ function Home() {
               <div className="flex items-baseline justify-between">
                 <h1
                   ref={titleRef}
-                  className="!normal-case font-sans text-7xl md:text-9xl font-black tracking-[-0.11em] text-white w-fit"
+                  className="!normal-case font-sans text-5xl sm:text-7xl md:text-9xl font-black leading-none tracking-[-0.1em] md:tracking-[-0.11em] text-white w-fit"
                 >
                   dddd00000
                 </h1>
               </div>
 
-              <div className="mt-4 md:mt-6 flex items-center">
-                <div
-                  aria-hidden="true"
-                  className="w-[calc(100%+44px)] h-[2px] bg-white/35"
-                />
-              </div>
+              {/* Nascosto solo su mobile: su mobile la navigazione è già nel menu in alto a destra */}
+              <div className="hidden sm:block">
+                <div className="mt-4 md:mt-6 flex items-center">
+                  <div
+                    aria-hidden="true"
+                    className="w-[calc(100%+44px)] h-[1.5px] md:h-[2px] bg-white/35"
+                  />
+                </div>
 
-              <ul className="mt-0.5 w-full">
-                {archiveItems.map((item, idx) => {
-                  const hasBottomLine = idx < archiveItems.length - 1;
+                <ul className="mt-0.5 w-full">
+                  {archiveItems.map((item, idx) => {
+                    const hasBottomLine = idx < archiveItems.length - 1;
 
-                  return (
-                    <li key={item.index}>
-                      <button
-                        type="button"
-                        onClick={() => navigate(item.href)}
-                        className="group relative w-full flex items-center justify-between gap-3 text-left cursor-pointer"
-                      >
-                        <div className="flex-1 min-w-0 flex flex-col">
-                          <div className="py-2.5 flex items-center justify-between gap-3">
-                            <span className="font-sans text-xs md:text-sm font-bold tracking-tight leading-none text-white/85 shrink-0">
-                              {item.label}
-                            </span>
+                    return (
+                      <li key={item.index}>
+                        <button
+                          type="button"
+                          onClick={() => navigate(item.href)}
+                          className="group relative w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+                        >
+                          <div className="flex-1 min-w-0 flex flex-col">
+                            <div className="py-2.5 flex items-center justify-between gap-3">
+                              <span className="font-sans text-xs md:text-sm font-bold tracking-tight leading-none text-white/85 shrink-0">
+                                {item.label}
+                              </span>
 
-                            <span
-                              style={{ wordSpacing: '0.16em' }}
-                              className="font-sans text-[11px] md:text-xs font-normal leading-none tracking-[-0.03em] text-neutral-400 group-hover:text-white transition-colors duration-300 ease-out text-right whitespace-nowrap"
-                            >
-                              {formatMetaCaption(item.meta)}
-                            </span>
+                              <span
+                                style={{ wordSpacing: '0.16em' }}
+                                className="font-sans text-[11px] md:text-xs font-normal leading-none tracking-[-0.03em] text-neutral-400 group-hover:text-white transition-colors duration-300 ease-out text-right whitespace-nowrap"
+                              >
+                                {formatMetaCaption(item.meta)}
+                              </span>
+                            </div>
+
+                            {hasBottomLine && (
+                              <div
+                                aria-hidden="true"
+                                className="w-full h-[1px] bg-white/25"
+                              />
+                            )}
                           </div>
 
-                          {hasBottomLine && (
-                            <div
-                              aria-hidden="true"
-                              className="w-full h-[1px] bg-white/25"
-                            />
-                          )}
-                        </div>
-
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -right-4 top-1/2 -translate-y-1/2 flex items-center justify-center"
-                        >
-                          <span className="h-[4px] w-[4px] rounded-full bg-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out" />
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -right-4 top-1/2 -translate-y-1/2 flex items-center justify-center"
+                          >
+                            <span className="h-[4px] w-[4px] rounded-full bg-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out" />
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
           </main>
         </div>
@@ -169,9 +208,9 @@ function Home() {
       {/* Footer fisso in basso solo per la Home */}
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 pt-10 select-none">
         <footer className="w-full text-white bg-gradient-to-t from-black/85 via-black/35 to-transparent">
-          <div className="w-full px-6 sm:px-9 md:px-12 py-6 md:py-7">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <ul className="flex flex-col gap-0.5 font-sans text-xs font-normal text-white/90">
+          <div className="w-full px-6 sm:px-9 md:px-12 py-5 sm:py-6 md:py-7">
+            <div className="flex flex-col gap-4 sm:gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <ul className="flex flex-col gap-0.5 font-sans text-[11px] sm:text-xs font-normal text-white/90">
                 <li>
                   <button
                     type="button"
@@ -192,7 +231,7 @@ function Home() {
                 </li>
               </ul>
 
-              <div className="pointer-events-auto font-sans text-xs font-normal text-white/90 opacity-35 hover:opacity-100 transition-opacity duration-300 ease-out sm:text-right">
+              <div className="pointer-events-auto font-sans text-[11px] sm:text-xs font-normal text-white/90 opacity-35 hover:opacity-100 transition-opacity duration-300 ease-out sm:text-right">
                 © 2026 Davide Nigro — All signals reserved
               </div>
             </div>
@@ -206,9 +245,7 @@ function Home() {
           backdrop-filter: none !important;
           border: 0 !important;
         }
-        .home-top-only header > :not(:first-child),
-        .home-top-only header nav,
-        .home-top-only nav {
+        .home-top-only header > div:first-child > nav {
           display: none !important;
         }
       `}</style>
