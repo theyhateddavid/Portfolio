@@ -55,7 +55,7 @@ const galleryItems: GalleryItem[] = [
   { id: 'vi-17', src: '/images/gallery/textures/Texture18.jpg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture18.jpg' },
   { id: 'vi-18', src: '/images/gallery/textures/Texture24.jpeg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture24.jpeg', t: 'flip' },
   { id: 'vi-19', src: '/images/gallery/textures/Texture07.jpg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture07.jpg' },
-  { id: 'vi-20', src: '/images/gallery/textures/xxx.DNG', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'xxx.DNG' },
+  { id: 'vi-20', src: '/images/gallery/textures/xxx.jpg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'xxx.jpg' },
   { id: 'vi-21', src: '/images/gallery/textures/Texture17.jpg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture17.jpg' },
   { id: 'vi-22', src: '/images/gallery/textures/Texture20.jpeg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture20.jpeg', t: 'flip' },
   { id: 'vi-23', src: '/images/gallery/textures/Texture19.jpeg', section: 'visual-identity', board: '2', viSub: 'outdoor-space', alt: 'Texture19.jpeg' },
@@ -98,12 +98,12 @@ const galleryItems: GalleryItem[] = [
   { id: 'sp-02', src: '/images/gallery/fields/Field01.jpg', section: 'spaces', alt: 'Field recording mic detail' },
   { id: 'sp-03', src: '/images/gallery/fields/Field05.jpg', section: 'spaces', alt: 'Street market objects' },
   { id: 'sp-04', src: '/images/gallery/outdoor/Outdoor.jpg', section: 'spaces', alt: 'Night horizon outdoor shot' },
-  { id: 'sp-05', src: '/images/gallery/outdoor/IMG_4869.DNG', section: 'spaces', alt: 'Stone surface outdoor frame' },
+  { id: 'sp-05', src: '/images/gallery/outdoor/IMG_4869.jpg', section: 'spaces', alt: 'Stone surface outdoor frame' },
   { id: 'sp-06', src: '/images/gallery/outdoor/Outdoor01.DNG', section: 'spaces', alt: 'Ice fracture outdoor frame' },
   { id: 'sp-07', src: '/images/gallery/outdoor/Outdoor02 (1).DNG', section: 'spaces', alt: 'Ice dark spot variation' },
   { id: 'sp-08', src: '/images/gallery/outdoor/Outdoor02.DNG', section: 'spaces', alt: 'Ice dark spot outdoor shot' },
   { id: 'sp-09', src: '/images/gallery/outdoor/Outdoor03.DNG', section: 'spaces', alt: 'Misty mountain slope' },
-  { id: 'sp-10', src: '/images/gallery/outdoor/Outodoor01 (1).DNG', section: 'spaces', alt: 'Ice crack outdoor variation' },
+  { id: 'sp-10', src: '/images/gallery/outdoor/Outodoor01 (1).jpg', section: 'spaces', alt: 'Ice crack outdoor variation' },
 ];
 
 function TreeStemConnector() {

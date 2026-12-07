@@ -24,19 +24,22 @@ const projects: ProfessionalProject[] = [
   {
     title: 'Salomon S/LAB: In Motion',
     subtitle: 'SOUND RE-DESIGN & SCORING',
-    video: '/videos/salomon.mp4',
+    video:
+      'https://github.com/theyhateddavid/Portfolio/releases/download/v1.0.0-video/salomon.mp4',
     year: '2026',
   },
   {
     title: 'Ataraxia – Happiness',
     subtitle: 'SCORING',
-    video: '/videos/ataraxia.mp4',
+    video:
+      'https://github.com/theyhateddavid/Portfolio/releases/download/v1.0.0-video/ataraxia.mp4',
     year: '2025',
   },
   {
     title: 'Requiem From A Dream',
     subtitle: 'SCORING',
-    video: '/videos/requiem.mp4',
+    video:
+      'https://github.com/theyhateddavid/Portfolio/releases/download/v1.0.0-video/requiem.mp4',
     year: '2025',
   },
 ];
